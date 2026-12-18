@@ -16,8 +16,15 @@ class Disclosure {
 bool isLegalUrl(Uri? uri) => uri != null && uri.scheme == 'https' && uri.host.isNotEmpty && uri.userInfo.isEmpty;
 
 class LegalResources {
-  const LegalResources({this.privacy, this.support, this.disclosures = const {}});
-  final Uri? privacy, support;
+  const LegalResources({
+    this.privacy,
+    this.terms,
+    this.communityRules,
+    this.support,
+    this.deleteAccount,
+    this.disclosures = const {},
+  });
+  final Uri? privacy, terms, communityRules, support, deleteAccount;
   final Map<ConsentPurpose, Disclosure> disclosures;
 }
 

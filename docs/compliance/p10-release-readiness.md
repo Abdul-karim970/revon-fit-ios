@@ -1,10 +1,12 @@
 # P10 integration and release gate — 18 December 2026
 
+**Legal-link follow-up, 18 December 2026:** The publisher supplied EN/ES Terms, Community rules, Support, Privacy and Delete account URLs. Source now connects them on signed-out legal surfaces and uses them as fallbacks in About when inline admin content or support email is absent. This does not wire the versioned registration/community consent services or verify live page content, support delivery or external deletion requests. The web tool could not open the supplied pages, and local DNS lookup failed; F01/F02/F03/F12 remain open.
+
 **Decision: NO-GO.** This is a source-only integration pass. The existing screens and navigation were retained. This checkout has no `.git`, Laravel source, approved P0 product decisions, console access, device evidence or release artifact. Branch diffs and final artifact checks cannot be performed here. No finding is claimed store-compliant from source alone.
 
 ## Changes and static evidence
 
-- `lib/config.dart`, `app.dart`, `main.dart`, `screens/settings.dart`: the publisher-supplied EN/ES privacy URLs are reachable from Welcome, startup failure and Settings. Firebase initialization failures now show the existing recovery screen instead of aborting before `runApp`. Terms and support remain unavailable where approved content is absent; registration remains fail-closed.
+- `lib/config.dart`, `app.dart`, `main.dart`, `screens/settings.dart`: publisher-supplied EN/ES legal destinations are wired on signed-out surfaces and as About fallbacks. Firebase initialization failures show the existing recovery screen instead of aborting before `runApp`. Live page verification and versioned consent remain open; registration remains fail-closed.
 - `screens/home.dart`, `screens/settings.dart`, `test/support/fakes.dart`: the Home Connect action now explains account-linked step sync in both languages. It remains unavailable on a real device until server-verifiable consent exists, so it cannot start an unverified upload. A Settings control stops future client sync. The steps progress card now handles a zero target. Device permission revocation and server erasure remain separate. The Home AI shortcut is suppressed while P4's assistant route is unavailable.
 - EN/ES ARBs and generated localizations: account deletion text no longer promises immediate permanent erasure. It describes partial failure and service confirmation.
 - Source-only checks: Dart formatter parsed and formatted six edited Dart files. Both ARBs are valid JSON and have identical user-facing keys; EN has 31 extra `@` placeholder metadata entries. The direct URL check returned HTTPS 200 for both privacy URLs and the deletion page. The Spanish privacy page presents a Spanish title. The deletion page still gives only in-app instructions; no outside-app request path was observed. The privacy page asserts immediate active-database deletion and identifies the AI supplier only as one of three companies; neither claim is supported by backend evidence.
@@ -16,7 +18,7 @@
 
 | ID | P10 status | Remaining acceptance evidence |
 |---|---|---|
-| F01 | Source partial; BLOCKED | Privacy links now visible and live 200; approved terms, community rules, monitored support, policy text accuracy and signed-out EN/ES review missing. |
+| F01 | Source links present; BLOCKED | Supplied EN/ES legal/support/deletion URLs are wired. Live availability, approved content, monitored support and signed-out device review remain unverified. |
 | F02 | BLOCKED | Registration callback still has no approved current terms/consent service. Server acceptance and all login routes must be tested. |
 | F03 | BLOCKED | Community publish gate exists but its adapter is unbound; backend must reject stale/missing acceptance for posts, comments, public name and photo. |
 | F04 | BLOCKED | User report endpoint, staffed moderation, filtering and cross-route block enforcement unproved. |

@@ -148,5 +148,13 @@ class _MissingFirebase extends StatelessWidget {
 
 // Public destinations supplied by the publisher. The live content and support
 // route still need independent release verification.
-LegalResources publicLegalResources(BuildContext context) =>
-    LegalResources(privacy: privacyPolicyUrl(Localizations.localeOf(context).languageCode));
+LegalResources publicLegalResources(BuildContext context) {
+  final language = Localizations.localeOf(context).languageCode;
+  return LegalResources(
+    privacy: privacyPolicyUrl(language),
+    terms: termsOfUseUrl(language),
+    communityRules: communityRulesUrl(language),
+    support: supportUrl(language),
+    deleteAccount: deleteAccountUrl(language),
+  );
+}

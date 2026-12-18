@@ -71,8 +71,7 @@ flutter run
 5. After the first upload, also add the two fingerprints from **Play Console > App integrity** to Firebase. Google signs the app again, and without them Google sign-in fails for people who install from the store.
 
 Google Play also asks for:
-- The privacy policy: `https://revon.fit/privacy`. It works after you fill in the text in the admin panel under App settings.
-- The page for deleting an account: `https://revon.fit/delete-account`.
+- Public privacy, terms, community rules, support and account deletion pages use `https://revon.fit/<page>?lang=en` or `?lang=es`. The app links to the page matching its language.
 - The health apps declaration: the app reads steps from Health Connect to show daily progress.
 
 Raise `version:` in `pubspec.yaml` for every upload, for example `1.0.1+2`.

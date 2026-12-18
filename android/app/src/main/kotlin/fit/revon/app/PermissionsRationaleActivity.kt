@@ -34,7 +34,7 @@ class PermissionsRationaleActivity : Activity() {
             text = getString(R.string.health_privacy_policy)
             setOnClickListener {
                 try {
-                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://revon.fit/privacy")))
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.health_privacy_url))))
                 } catch (_: ActivityNotFoundException) {
                     // The explanation above remains available without a browser.
                 }

@@ -5,6 +5,7 @@ import '../core/models.dart';
 import '../core/session.dart';
 import '../core/theme.dart';
 import '../config.dart';
+import '../features/compliance/legal_ui.dart';
 import '../widgets/common.dart';
 import 'home.dart' show VerifyEmailCard;
 
@@ -182,12 +183,24 @@ class AboutScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.t;
+    final language = session.languageCode;
     Widget page(BuildContext context, String title, String text) => Scaffold(
       appBar: AppBar(title: Text(title)),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [SelectableText(text, style: context.text.bodyLarge)],
       ),
+    );
+    Widget webLink(String title, Uri url) => ListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(title),
+      trailing: const Icon(Icons.chevron_right, color: Palette.muted),
+      onTap: () async {
+        try {
+          if (await launchUrl(url, mode: LaunchMode.externalApplication)) return;
+        } catch (_) {}
+        if (context.mounted) context.say(t.cannotOpenLink);
+      },
     );
     return Scaffold(
       appBar: AppBar(title: Text(t.aboutApp)),
@@ -206,15 +219,21 @@ class AboutScreen extends StatelessWidget {
             ),
             Text(config.about ?? t.aboutDefault, style: context.text.bodyLarge),
             gap16,
-            for (final (title, text) in [(t.terms, config.terms), (t.privacyPolicy, config.privacy)])
-              if (text != null)
+            for (final (title, text, url) in [
+              (t.terms, config.terms, termsOfUseUrl(language)),
+              (t.privacyPolicy, config.privacy, privacyPolicyUrl(language)),
+            ])
+              if (text != null && text.trim().isNotEmpty)
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   title: Text(title),
                   trailing: const Icon(Icons.chevron_right, color: Palette.muted),
                   onTap: () => context.go(Builder(builder: (c) => page(c, title, text))),
-                ),
-            if (config.supportEmail != null)
+                )
+              else
+                webLink(title, url),
+            webLink(LegalCopy.legalCommunity.label(context), communityRulesUrl(language)),
+            if (config.supportEmail != null && config.supportEmail!.trim().isNotEmpty)
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 title: Text(t.contactSupport),
@@ -225,6 +244,9 @@ class AboutScreen extends StatelessWidget {
                   if (!opened && context.mounted) context.say(t.cannotOpenLink);
                 },
               ),
+            if (config.supportEmail == null || config.supportEmail!.trim().isEmpty)
+              webLink(t.contactSupport, supportUrl(language)),
+            webLink(LegalCopy.legalDelete.label(context), deleteAccountUrl(language)),
             ListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(t.licenses),

@@ -9,6 +9,7 @@ enum LegalCopy {
   legalTerms('Terms of use', 'Condiciones de uso'),
   legalCommunity('Community rules', 'Normas de la comunidad'),
   legalSupport('Contact support', 'Contactar con soporte'),
+  legalDelete('Delete account information', 'Información para eliminar la cuenta'),
   legalHealth('Step synchronization', 'Sincronización de pasos'),
   legalAi('Third-party AI', 'IA de terceros'),
   legalReview('Read the full document', 'Leer el documento completo'),
@@ -64,14 +65,22 @@ class LegalLinks extends StatelessWidget {
     Uri? target(LegalResources resources, LegalCopy kind) {
       if (kind == LegalCopy.legalPrivacy) return resources.privacy;
       if (kind == LegalCopy.legalSupport) return resources.support;
+      if (kind == LegalCopy.legalDelete) return resources.deleteAccount;
       final purpose = kind == LegalCopy.legalTerms ? ConsentPurpose.terms : ConsentPurpose.communityRules;
       final doc = resources.disclosures[purpose];
-      return doc != null && doc.usableFor(locale) ? doc.url : null;
+      if (doc != null && doc.usableFor(locale)) return doc.url;
+      return kind == LegalCopy.legalTerms ? resources.terms : resources.communityRules;
     }
 
     return Column(
       children: [
-        for (final kind in [LegalCopy.legalPrivacy, LegalCopy.legalTerms, LegalCopy.legalCommunity, LegalCopy.legalSupport])
+        for (final kind in [
+          LegalCopy.legalPrivacy,
+          LegalCopy.legalTerms,
+          LegalCopy.legalCommunity,
+          LegalCopy.legalSupport,
+          LegalCopy.legalDelete,
+        ])
           Builder(
             builder: (context) {
               final support = kind == LegalCopy.legalSupport;

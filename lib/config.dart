@@ -5,5 +5,11 @@ const apiBase = String.fromEnvironment('API', defaultValue: 'https://revon.fit/a
 /// Firebase console > Authentication > Sign-in method > Google > Web SDK configuration > Web client ID.
 const googleWebClientId = String.fromEnvironment('GOOGLE_WEB_CLIENT_ID');
 
-Uri privacyPolicyUrl(String languageCode) =>
-    Uri.parse(languageCode == 'es' ? 'https://revon.fit/privacy?lang=es' : 'https://revon.fit/privacy');
+Uri _publicPage(String path, String languageCode) =>
+    Uri.https('revon.fit', path, {'lang': languageCode == 'es' ? 'es' : 'en'});
+
+Uri termsOfUseUrl(String languageCode) => _publicPage('/terms', languageCode);
+Uri communityRulesUrl(String languageCode) => _publicPage('/community-rules', languageCode);
+Uri supportUrl(String languageCode) => _publicPage('/support', languageCode);
+Uri privacyPolicyUrl(String languageCode) => _publicPage('/privacy', languageCode);
+Uri deleteAccountUrl(String languageCode) => _publicPage('/delete-account', languageCode);
