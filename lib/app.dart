@@ -31,7 +31,7 @@ class RevonApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (missingFirebase || firebaseInitializationFailed)
-      return _app(null, _MissingFirebase(initializationFailed: firebaseInitializationFailed));
+      return _app(null, const _MissingFirebase());
     return ListenableBuilder(listenable: session, builder: (_, _) => _app(session.locale, home ?? const _Root()));
   }
 
@@ -107,9 +107,7 @@ class _RootState extends State<_Root> {
 }
 
 class _MissingFirebase extends StatelessWidget {
-  const _MissingFirebase({this.initializationFailed = false});
-
-  final bool initializationFailed;
+  const _MissingFirebase();
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -122,19 +120,13 @@ class _MissingFirebase extends StatelessWidget {
             const Wordmark(size: 44),
             const SizedBox(height: 32),
             Text(
-              initializationFailed
-                  ? (Localizations.localeOf(context).languageCode == 'es' ? 'No se pudo iniciar la aplicación' : 'App could not start')
-                  : context.t.firebaseMissingTitle,
+              context.t.firebaseMissingTitle,
               style: context.text.titleLarge,
               textAlign: TextAlign.center,
             ),
             gap12,
             Text(
-              initializationFailed
-                  ? (Localizations.localeOf(context).languageCode == 'es'
-                        ? 'Comprueba tu conexión y vuelve a abrir la aplicación.'
-                        : 'Check your connection and reopen the app.')
-                  : context.t.firebaseMissingText,
+              context.t.firebaseMissingText,
               textAlign: TextAlign.center,
               style: muted(context),
             ),

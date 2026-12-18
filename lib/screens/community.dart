@@ -10,20 +10,13 @@ import '../features/community/safety.dart';
 import '../widgets/common.dart';
 import 'settings.dart';
 
-Future<void> _safetyInfo(BuildContext context, {int? authorId}) async {
+Future<void> _safetyInfo(BuildContext context) async {
   await showDialog<void>(
     context: context,
     builder: (c) => AlertDialog(
-      title: Text(authorId == null ? c.rulesTitle : c.reportTitle(ReportKind.user)),
+      title: Text(c.rulesTitle),
       content: SingleChildScrollView(
-        child: SelectableText(
-          authorId == null
-              ? c.rulesSummary
-              : c.communityText(
-                  'In-app user reporting is unavailable. For concerns about a name, photo or behavior, reference user ID $authorId when contacting support.',
-                  'Las denuncias de usuarios no están disponibles en la aplicación. Para informar sobre un nombre, una foto o una conducta, indica el ID $authorId al contactar con soporte.',
-                ),
-        ),
+        child: SelectableText(c.rulesSummary),
       ),
       actions: [
         TextButton(onPressed: () => Navigator.pop(c), child: Text(MaterialLocalizations.of(c).closeButtonLabel)),
@@ -149,10 +142,6 @@ class PersonMenu extends StatelessWidget {
   Future<void> _report(BuildContext context, ReportKind target) async {
     final actions = CommunityActions.current;
     final generation = actions.epoch;
-    if (target == ReportKind.user && CommunityActions.submitUserReport == null) {
-      await _safetyInfo(context, authorId: author.id);
-      return;
-    }
     final t = context.t;
     final reasons = await actions.reasons(Localizations.localeOf(context).languageCode == 'es');
     if (!context.mounted || !actions.active(generation)) return;
@@ -164,10 +153,18 @@ class PersonMenu extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Text(t.reportWhy, style: c.text.titleLarge),
-              ),
+              if (target == ReportKind.user)
+                ListTile(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  leading: const CircleAvatar(child: Icon(Icons.person_outline)),
+                  title: Text(c.reportTitle(ReportKind.user), style: c.text.titleLarge),
+                  subtitle: Text(author.name),
+                )
+              else
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Text(t.reportWhy, style: c.text.titleLarge),
+                ),
               for (final o in reasons.entries) ListTile(title: Text(o.value), onTap: () => Navigator.pop(c, o.key)),
             ],
           ),
@@ -175,9 +172,14 @@ class PersonMenu extends StatelessWidget {
       ),
     );
     if (reason == null || !context.mounted || !actions.active(generation)) return;
-    if (!await context.confirm(context.reportTitle(target), text: reasons[reason], yes: t.report, danger: false)) return;
+    if (!await context.confirm(
+      context.reportTitle(target),
+      text: target == ReportKind.user ? '${author.name} · ${reasons[reason]}' : reasons[reason],
+      yes: t.report,
+      danger: false,
+    )) return;
     if (!context.mounted || !actions.active(generation)) return;
-    await actions.report(context, target, target == ReportKind.user ? author.id : contentId, reason);
+    await actions.report(context, target, contentId, reason, via: kind);
   }
 
   Future<void> _block(BuildContext context) async {

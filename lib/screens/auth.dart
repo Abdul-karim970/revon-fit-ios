@@ -1,9 +1,12 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../config.dart';
 import '../core/session.dart';
-import '../core/api.dart';
 import '../core/theme.dart';
+import '../features/compliance/local_agreement.dart';
 import '../widgets/common.dart';
 
 class WelcomeScreen extends StatefulWidget {
@@ -14,10 +17,14 @@ class WelcomeScreen extends StatefulWidget {
 }
 
 class _WelcomeScreenState extends State<WelcomeScreen> {
+  bool _agreed = false;
+
   Future<void> _with(Future<void> Function() signIn) async {
+    if (!_agreed) return;
     await context.attempt(() async {
       if (registrationConsent != null && !await registrationConsent!(context)) return null;
       await session.authenticate(signIn);
+      await _rememberAgreement();
       return null;
     });
   }
@@ -78,10 +85,12 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                             style: const TextStyle(color: Palette.red),
                           ),
                         ),
+                      _AccountAgreement(value: _agreed, onChanged: (value) => setState(() => _agreed = value)),
+                      gap12,
                       BusyButton(
                         label: t.continueWithGoogle,
                         icon: const Icon(Icons.g_mobiledata, size: 30),
-                        onPressed: () => _with(session.auth.google),
+                        onPressed: _agreed ? () => _with(session.auth.google) : null,
                       ),
                       if (apple) ...[
                         gap12,
@@ -89,7 +98,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                           outlined: true,
                           label: t.continueWithApple,
                           icon: const Icon(Icons.apple),
-                          onPressed: () => _with(session.auth.apple),
+                          onPressed: _agreed ? () => _with(session.auth.apple) : null,
                         ),
                       ],
                       gap12,
@@ -99,7 +108,16 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                         icon: const Icon(Icons.mail_outline),
                         onPressed: () async => context.go(const EmailScreen(register: true)),
                       ),
-                      const _LegalLinks(),
+                      Wrap(
+                        alignment: WrapAlignment.center,
+                        children: [
+                          TextButton(onPressed: () => _openPublicPage(context, supportUrl(session.languageCode)), child: Text(t.contactSupport)),
+                          TextButton(
+                            onPressed: () => _openPublicPage(context, deleteAccountUrl(session.languageCode)),
+                            child: Text(Localizations.localeOf(context).languageCode == 'es' ? 'Cómo eliminar tu cuenta' : 'How to delete your account'),
+                          ),
+                        ],
+                      ),
                       gap8,
                       TextButton(onPressed: () => context.go(const EmailScreen(register: false)), child: Text(t.haveAccount)),
                       gap12,
@@ -132,6 +150,7 @@ class _EmailScreenState extends State<EmailScreen> {
   final _password = TextEditingController();
   final _repeat = TextEditingController();
   bool _hidden = true;
+  bool _agreed = false;
 
   @override
   void dispose() {
@@ -142,16 +161,18 @@ class _EmailScreenState extends State<EmailScreen> {
   }
 
   Future<void> _submit() async {
+    if (widget.register && !_agreed) return;
     if (!_form.currentState!.validate()) return;
     FocusScope.of(context).unfocus();
     await context.attempt(() async {
-      if (widget.register && !await _allowRegistration(context)) return null;
+      if (widget.register && registrationConsent != null && !await registrationConsent!(context)) return null;
       final email = _email.text.trim();
       final password = _password.text;
       await session.authenticate(
         () => widget.register ? session.auth.register(email, password) : session.auth.signIn(email, password),
         name: widget.register ? _name.text.trim() : null,
       );
+      if (widget.register) await _rememberAgreement();
       return null;
     });
   }
@@ -184,7 +205,6 @@ class _EmailScreenState extends State<EmailScreen> {
             child: ListView(
               padding: const EdgeInsets.all(24),
               children: [
-                if (widget.register) const _LegalLinks(),
                 if (widget.register) ...[
                   TextFormField(
                     controller: _name,
@@ -238,7 +258,11 @@ class _EmailScreenState extends State<EmailScreen> {
                     child: TextButton(onPressed: _forgot, child: Text(t.forgotPassword)),
                   ),
                 gap24,
-                BusyButton(label: widget.register ? t.createAccount : t.login, onPressed: _submit),
+                if (widget.register) ...[
+                  _AccountAgreement(value: _agreed, onChanged: (value) => setState(() => _agreed = value)),
+                  gap12,
+                ],
+                BusyButton(label: widget.register ? t.createAccount : t.login, onPressed: widget.register && !_agreed ? null : _submit),
               ],
             ),
           ),
@@ -250,37 +274,71 @@ class _EmailScreenState extends State<EmailScreen> {
 
 // Integration points for P1's versioned consent and signed-out legal service.
 Future<bool> Function(BuildContext)? registrationConsent;
-WidgetBuilder? signedOutLegalLinks;
 
-Future<bool> _allowRegistration(BuildContext context) async {
-  final consent = registrationConsent;
-  if (consent != null) return consent(context);
-  throw ApiException('legal_unavailable', session.languageCode == 'es'
-    ? 'El registro no está disponible hasta que se puedan revisar las condiciones.'
-    : 'Registration is unavailable until the terms can be reviewed.');
+Future<void> _rememberAgreement() async {
+  final uid = session.uid;
+  if (uid == null) return;
+  try {
+    await LocalAgreement.save(uid);
+  } on Exception {
+    // Community can ask again if local storage is unavailable.
+  }
 }
 
-class _LegalLinks extends StatelessWidget {
-  const _LegalLinks();
+Future<void> _openPublicPage(BuildContext context, Uri url) async {
+  try {
+    if (await launchUrl(url, mode: LaunchMode.externalApplication)) return;
+  } on Exception {
+    // The browser or mail handler may be unavailable.
+  }
+  if (context.mounted) context.say(context.t.cannotOpenLink);
+}
+
+class _AccountAgreement extends StatefulWidget {
+  const _AccountAgreement({required this.value, required this.onChanged});
+
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  State<_AccountAgreement> createState() => _AccountAgreementState();
+}
+
+class _AccountAgreementState extends State<_AccountAgreement> {
+  late final _privacy = TapGestureRecognizer()..onTap = () => _openPublicPage(context, privacyPolicyUrl(session.languageCode));
+  late final _terms = TapGestureRecognizer()..onTap = () => _openPublicPage(context, termsOfUseUrl(session.languageCode));
+  late final _community = TapGestureRecognizer()..onTap = () => _openPublicPage(context, communityRulesUrl(session.languageCode));
+
+  @override
+  void dispose() {
+    _privacy.dispose();
+    _terms.dispose();
+    _community.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    if (signedOutLegalLinks case final links?) return links(context);
-    final t = context.t;
-    return Wrap(alignment: WrapAlignment.center, children: [
-      for (final title in [t.privacyPolicy, t.terms])
-        TextButton(onPressed: () async {
-          await context.attempt(() async {
-            final config = await session.publicConfig();
-            final text = title == t.privacyPolicy ? config.privacy : config.terms;
-            if (text == null || text.trim().isEmpty) throw ApiException('legal_unavailable',
-              session.languageCode == 'es' ? 'Este documento aún no está disponible.' : 'This document is currently unavailable.');
-            if (context.mounted) context.go(Scaffold(appBar: AppBar(title: Text(title)),
-              body: SingleChildScrollView(padding: const EdgeInsets.all(20), child: SelectableText(text))));
-            return null;
-          });
-        }, child: Text(title)),
-    ]);
+    final es = Localizations.localeOf(context).languageCode == 'es';
+    final link = TextStyle(color: Palette.gold, decoration: TextDecoration.underline);
+    return CheckboxListTile(
+      value: widget.value,
+      onChanged: (value) => widget.onChanged(value ?? false),
+      controlAffinity: ListTileControlAffinity.leading,
+      contentPadding: EdgeInsets.zero,
+      title: Text.rich(
+        TextSpan(children: [
+          TextSpan(text: es ? 'He leído la ' : 'I have read the '),
+          TextSpan(text: es ? 'Política de privacidad' : 'Privacy Policy', style: link, recognizer: _privacy),
+          TextSpan(text: es ? ' y acepto las ' : ' and agree to the '),
+          TextSpan(text: es ? 'Condiciones de uso' : 'Terms of Use', style: link, recognizer: _terms),
+          TextSpan(text: es ? ' y las ' : ' and '),
+          TextSpan(text: es ? 'Normas de la comunidad' : 'Community Rules', style: link, recognizer: _community),
+          const TextSpan(text: '.'),
+        ]),
+        style: context.text.bodyMedium,
+      ),
+    );
   }
 }
 

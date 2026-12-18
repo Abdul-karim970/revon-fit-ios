@@ -9,6 +9,7 @@ import 'package:revon_fit/core/api.dart';
 import 'package:revon_fit/core/models.dart';
 import 'package:revon_fit/core/session.dart';
 import 'package:revon_fit/core/steps.dart';
+import 'package:revon_fit/features/community/safety.dart';
 import 'package:revon_fit/screens/auth.dart';
 import 'package:revon_fit/screens/blogs.dart';
 import 'package:revon_fit/screens/chat.dart';
@@ -138,6 +139,9 @@ void main() {
     await tester.enterText(fields.at(1), 'ana@example.com');
     await tester.enterText(fields.at(2), 'secret-123');
     await tester.enterText(fields.at(3), 'different');
+    expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Create account')).onPressed, isNull);
+    await tester.tap(find.byType(Checkbox));
+    await settle(tester);
     await tester.tap(find.widgetWithText(FilledButton, 'Create account'));
     await settle(tester);
     expect(find.text('The passwords are not the same.'), findsOneWidget);
@@ -184,6 +188,36 @@ void main() {
     expect(sent['date_of_birth'], matches(RegExp(r'^\d{4}-\d\d-\d\d$')));
     expect(find.byType(HomeTab), findsOneWidget);
   });
+
+  for (final (kind, id, path) in [
+    (ReportKind.post, 41, 'posts/41/report'),
+    (ReportKind.comment, 57, 'comments/57/report'),
+  ]) {
+    testWidgets('report user through $kind content route', (tester) async {
+      final server = await start(tester);
+      await show(
+        tester,
+        Scaffold(
+          body: PersonMenu(
+            author: Author({'id': 9, 'name': 'Luis', 'photo_url': null}),
+            kind: kind,
+            contentId: id,
+            onDelete: () async {},
+          ),
+        ),
+      );
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await settle(tester);
+      await tester.tap(find.text('Report user'));
+      await settle(tester);
+      expect(find.text('Luis'), findsOneWidget);
+      await tester.tap(find.text('Spam'));
+      await settle(tester);
+      await tester.tap(find.text('Report').last);
+      await settle(tester);
+      expect(server.last('POST', path).body, {'reason': 'spam'});
+    });
+  }
 
   testWidgets('a wrong password is explained', (tester) async {
     await start(tester, language: 'es', auth: FakeAuth(signedIn: false));

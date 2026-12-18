@@ -110,14 +110,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cannotUndo => 'This cannot be undone.';
 
   @override
-  String get firebaseMissingTitle => 'Firebase is not set up yet';
+  String get firebaseMissingTitle => 'App could not start';
 
   @override
-  String get firebaseMissingText =>
-      'Run “flutterfire configure” in the project folder, then start the app again. The steps are in README.md.';
+  String get firebaseMissingText => 'Please try again or contact support.';
 
   @override
-  String get welcomeText => 'Workouts, meals and a coach that knows your goal.';
+  String get welcomeText => 'Workouts, meals and progress toward your goal.';
 
   @override
   String get continueWithGoogle => 'Continue with Google';

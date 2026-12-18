@@ -7,13 +7,10 @@ import 'app.dart';
 import 'core/auth.dart';
 import 'core/session.dart';
 import 'core/steps.dart';
-import 'features/compliance/legal_ui.dart';
 import 'firebase_options.dart';
-import 'screens/auth.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  signedOutLegalLinks = (context) => LegalLinks(fallback: publicLegalResources(context));
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   await initializeDateFormatting();
 

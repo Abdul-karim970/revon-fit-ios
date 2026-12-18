@@ -110,14 +110,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cannotUndo => 'Esta acción no se puede deshacer.';
 
   @override
-  String get firebaseMissingTitle => 'Firebase aún no está configurado';
+  String get firebaseMissingTitle => 'No se pudo iniciar la aplicación';
 
   @override
-  String get firebaseMissingText =>
-      'Ejecuta «flutterfire configure» en la carpeta del proyecto y vuelve a iniciar la aplicación. Los pasos están en README.md.';
+  String get firebaseMissingText => 'Inténtalo de nuevo o contacta con soporte.';
 
   @override
-  String get welcomeText => 'Entrenamientos, comidas y un entrenador que conoce tu objetivo.';
+  String get welcomeText => 'Entrenamientos, comidas y progreso hacia tu objetivo.';
 
   @override
   String get continueWithGoogle => 'Continuar con Google';

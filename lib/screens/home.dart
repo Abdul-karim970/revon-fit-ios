@@ -285,9 +285,9 @@ class _StepsCard extends StatelessWidget {
   final StepsState state;
   final Future<void> Function() reload;
 
-  Future<void> _explainSync(BuildContext context) async {
+  Future<bool> _explainSync(BuildContext context) async {
     final spanish = session.languageCode == 'es';
-    await showDialog<void>(
+    return await showDialog<bool>(
       context: context,
       builder: (dialog) => AlertDialog(
         scrollable: true,
@@ -300,20 +300,21 @@ class _StepsCard extends StatelessWidget {
                   ? 'Revon lee los pasos de hoy y ayer de Apple Health o Health Connect y envía la fecha, el total y el origen a tu cuenta. Es opcional. Puedes desconectar la sincronización en Ajustes; el permiso del dispositivo se gestiona en Apple Health o Health Connect. Los pasos ya enviados requieren una solicitud de eliminación de datos.'
                   : 'Revon reads today’s and yesterday’s steps from Apple Health or Health Connect and sends the date, total and source to your account. This is optional. You can disconnect sync in Settings; manage device access in Apple Health or Health Connect. Steps already sent require a data deletion request.',
             ),
-            Text(
-              spanish
-                  ? 'La conexión no está disponible hasta que el servicio pueda verificar tu consentimiento.'
-                  : 'Connection is unavailable until the service can verify your consent.',
-            ),
             TextButton(
               onPressed: () => launchUrl(privacyPolicyUrl(session.languageCode), mode: LaunchMode.externalApplication),
               child: Text(context.t.privacyPolicy),
             ),
           ],
         ),
-        actions: [TextButton(onPressed: () => Navigator.pop(dialog), child: Text(spanish ? 'Cerrar' : 'Close'))],
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(spanish ? 'Ahora no' : 'Not now')),
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: Text(spanish ? 'Permitir sincronización' : 'Allow account sync'),
+          ),
+        ],
       ),
-    );
+    ) ?? false;
   }
 
   @override
@@ -339,11 +340,20 @@ class _StepsCard extends StatelessWidget {
             final uid = session.uid;
             final epoch = session.generation;
             if (session.steps is PhoneSteps) {
-              await _explainSync(context);
+              final phone = session.steps as PhoneSteps;
+              if (!await _explainSync(context)) return null;
               if (uid == null || !session.current(epoch) || session.uid != uid) return null;
-              // Do not store a grant or request OS access until the account
-              // consent ledger can be checked by the server on every upload.
-              return null;
+              await phone.consent.grant(uid);
+              bool connected;
+              try {
+                connected = await phone.connect();
+              } catch (_) {
+                await phone.consent.withdraw(uid);
+                rethrow;
+              }
+              if (!connected) await phone.consent.withdraw(uid);
+              if (connected && session.current(epoch)) await reload();
+              return connected ? null : t.stepsNotAllowed;
             }
             if (!session.current(epoch)) return null;
             final connected = await session.steps.connect();

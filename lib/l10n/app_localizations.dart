@@ -284,19 +284,19 @@ abstract class AppLocalizations {
   /// No description provided for @firebaseMissingTitle.
   ///
   /// In en, this message translates to:
-  /// **'Firebase is not set up yet'**
+  /// **'App could not start'**
   String get firebaseMissingTitle;
 
   /// No description provided for @firebaseMissingText.
   ///
   /// In en, this message translates to:
-  /// **'Run “flutterfire configure” in the project folder, then start the app again. The steps are in README.md.'**
+  /// **'Please try again or contact support.'**
   String get firebaseMissingText;
 
   /// No description provided for @welcomeText.
   ///
   /// In en, this message translates to:
-  /// **'Workouts, meals and a coach that knows your goal.'**
+  /// **'Workouts, meals and progress toward your goal.'**
   String get welcomeText;
 
   /// No description provided for @continueWithGoogle.

@@ -7,7 +7,6 @@ import '../core/models.dart';
 import '../core/session.dart';
 import '../core/theme.dart';
 import '../widgets/common.dart';
-import 'chat.dart';
 import 'onboarding.dart';
 
 class ExerciseCard extends StatelessWidget {
@@ -90,14 +89,6 @@ class ExerciseScreen extends StatefulWidget {
 }
 
 class _ExerciseScreenState extends State<ExerciseScreen> {
-  bool _ai = false;
-
-  @override
-  void initState() {
-    super.initState();
-    session.config().then((c) => mounted ? setState(() => _ai = c.aiEnabled) : null).ignore();
-  }
-
   Future<void> _log() async {
     final done = await showModalBottomSheet<bool>(
       context: context,
@@ -135,14 +126,6 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
           Text(e.description, style: context.text.bodyLarge),
           SectionTitle(t.instructions),
           Text(e.instructions, style: context.text.bodyLarge),
-          if (_ai) ...[
-            gap24,
-            OutlinedButton.icon(
-              icon: const Icon(Icons.auto_awesome, color: Palette.gold),
-              label: Text(t.askAboutExercise),
-              onPressed: () => context.go(ChatScreen(exercise: e)),
-            ),
-          ],
         ],
       ),
     );

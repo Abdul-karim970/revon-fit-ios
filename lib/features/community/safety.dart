@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../../config.dart';
 import '../../core/session.dart';
+import '../compliance/local_agreement.dart';
 import '../../widgets/common.dart';
 
 enum ReportKind { post, comment, user }
@@ -31,7 +34,6 @@ class CommunityActions extends ChangeNotifier {
   static final _instances = Expando<CommunityActions>();
   static CommunityActions get current => _instances[session] ??= CommunityActions._(session);
   static Future<bool> Function(BuildContext, String purpose)? ensureConsent;
-  static Future<String?> Function(int authorId, String reason)? submitUserReport;
 
   final Session owner;
   int? account;
@@ -55,16 +57,18 @@ class CommunityActions extends ChangeNotifier {
   Future<bool> allowPublication(BuildContext context) async {
     final gate = ensureConsent;
     final generation = epoch;
-    if (gate == null || !active(generation)) {
-      context.say(
-        context.communityText(
-          'Publishing is unavailable until your acceptance of the current rules can be verified.',
-          'No se puede publicar hasta verificar que has aceptado las normas vigentes.',
-        ),
-      );
-      return false;
-    }
+    if (!active(generation)) return false;
     try {
+      if (gate == null) {
+        final uid = owner.uid;
+        if (uid == null) return false;
+        if (!await LocalAgreement.accepted(uid)) {
+          if (!context.mounted || !active(generation) || !await _askRules(context)) return false;
+          if (!active(generation) || owner.uid != uid) return false;
+          await LocalAgreement.save(uid);
+        }
+        return context.mounted && active(generation);
+      }
       for (final purpose in ['terms', 'community_rules']) {
         if (!context.mounted || !active(generation) || !await gate(context, purpose)) return false;
       }
@@ -73,6 +77,50 @@ class CommunityActions extends ChangeNotifier {
       if (context.mounted && active(generation)) context.say(context.explain(error));
       return false;
     }
+  }
+
+  Future<bool> _askRules(BuildContext context) async {
+    final es = Localizations.localeOf(context).languageCode == 'es';
+    var checked = false;
+    return await showDialog<bool>(
+          context: context,
+          builder: (dialog) => StatefulBuilder(
+            builder: (dialog, update) => AlertDialog(
+              scrollable: true,
+              title: Text(es ? 'Antes de publicar' : 'Before you post'),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(es ? 'Lee y acepta las condiciones y las normas de la comunidad.' : 'Read and agree to the terms and community rules.'),
+                  Wrap(
+                    children: [
+                      TextButton(
+                        onPressed: () => launchUrl(termsOfUseUrl(owner.languageCode), mode: LaunchMode.externalApplication),
+                        child: Text(es ? 'Condiciones de uso' : 'Terms of Use'),
+                      ),
+                      TextButton(
+                        onPressed: () => launchUrl(communityRulesUrl(owner.languageCode), mode: LaunchMode.externalApplication),
+                        child: Text(es ? 'Normas de la comunidad' : 'Community Rules'),
+                      ),
+                    ],
+                  ),
+                  CheckboxListTile(
+                    value: checked,
+                    onChanged: (value) => update(() => checked = value ?? false),
+                    contentPadding: EdgeInsets.zero,
+                    controlAffinity: ListTileControlAffinity.leading,
+                    title: Text(es ? 'Acepto las condiciones y las normas.' : 'I agree to the terms and rules.'),
+                  ),
+                ],
+              ),
+              actions: [
+                TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(es ? 'Ahora no' : 'Not now')),
+                TextButton(onPressed: checked ? () => Navigator.pop(dialog, true) : null, child: Text(es ? 'Continuar' : 'Continue')),
+              ],
+            ),
+          ),
+        ) ??
+        false;
   }
 
   Future<Map<String, String>> reasons(bool spanish) async {
@@ -96,7 +144,7 @@ class CommunityActions extends ChangeNotifier {
     };
   }
 
-  Future<void> report(BuildContext context, ReportKind kind, int id, String reason) async {
+  Future<void> report(BuildContext context, ReportKind kind, int id, String reason, {ReportKind? via}) async {
     final generation = epoch;
     if (!active(generation)) return;
     final key = (kind, id, reason);
@@ -107,13 +155,12 @@ class CommunityActions extends ChangeNotifier {
       return;
     }
     try {
-      final String? message;
-      if (kind == ReportKind.user) {
-        message = await submitUserReport!(id, reason);
-      } else {
-        final collection = kind == ReportKind.post ? 'posts' : 'comments';
-        message = (await owner.api.post('$collection/$id/report', {'reason': reason})).message;
-      }
+      final collection = switch (kind == ReportKind.user ? via : kind) {
+        ReportKind.post => 'posts',
+        ReportKind.comment => 'comments',
+        _ => throw StateError('A post or comment is required for this report'),
+      };
+      final message = (await owner.api.post('$collection/$id/report', {'reason': reason})).message;
       if (context.mounted && active(generation)) {
         context.say(message != null && message.isNotEmpty ? message : context.communityText('Report sent.', 'Denuncia enviada.'));
       }
