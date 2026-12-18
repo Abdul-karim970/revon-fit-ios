@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>954296541240-sol2m596s5cnlnnfk7g5onjtmqj8f7ae.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.954296541240-sol2m596s5cnlnnfk7g5onjtmqj8f7ae</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>954296541240-ov6tuo4v4dkko93lek5dqjnbgll5lm01.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyC3i9in9hJbEFQ1dB0NayDZj1quEHylIZk</string>
+	<key>GCM_SENDER_ID</key>
+	<string>954296541240</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>fit.revon.app</string>
+	<key>PROJECT_ID</key>
+	<string>revon-fit-f286e</string>
+	<key>STORAGE_BUCKET</key>
+	<string>revon-fit-f286e.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:954296541240:ios:335d6815a2b2ccf473c6cd</string>
+</dict>
+</plist>

@@ -1,0 +1,56 @@
+# P8 content, runtime and UI handoff — 18 December 2026
+
+**Release status: NO-GO.** This is source inspection and source fixes only. No authenticated backend, distribution binary, device, content rights dossier or owner audience decision was supplied. The workspace has no `.git`, so a Git diff and authorship check were unavailable. P0's baseline notes no Laravel source. Do not treat a source fix as a device or store pass.
+
+Policy checked against the current [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) (1.4, 2.1, 2.4, 4.2, 5.1) and Google Play [Health Content and Services](https://support.google.com/googleplay/android-developer/answer/16679511) and [Functionality, Content and User Experience](https://support.google.com/googleplay/android-developer/answer/9898783). Server content and final store claims require a human review of the real release inventory.
+
+## Finding register
+
+| ID | Status | Source evidence and P8 result | Remaining acceptance evidence |
+|---|---|---|---|
+| F17 | BLOCKED | `lib/screens/onboarding.dart:100-109` sends DOB, gender, size and preferences. P8 owns no onboarding file. | Owner approves audience, field necessity and minor safeguards. P10 validates client ranges; backend rejects invalid/underage profiles and safely handles existing accounts. |
+| F19 | FIXED source only | `lib/screens/diet.dart:99-103,155-172` now shows an EN/ES wellness fallback when `meta.disclaimer` is absent or blank. | Nutrition/health professional reviews real EN/ES plans, claims, calories, teen suitability and fallback wording. Backend must not serve unsafe recommendations. |
+| F25 | BLOCKED | `lib/main.dart:14,22` locks portrait and awaits Firebase before `runApp`; P8 does not own startup. `LoadView` and `PagedList` retry failed loads. | P10 supplies failure UI, retry and supported orientation policy; test startup offline, Firebase unavailable, tablet rotation, text scale and keyboard on devices. |
+| F26 | FIXED source only / BLOCKED shared models | `lib/core/api.dart:38-50,80-110` checks envelope shape, pagination, HTTPS relative paths, release host and redirects. `lib/core/format.dart:24-56` accepts valid local times. `lib/widgets/common.dart:300-510` invalidates stale list loads and shows recoverable errors. `lib/screens/search.dart:21-54` validates result arrays. | P10 hardens `core/models.dart` casts and malformed dates/numbers; execute regression tests and authenticated integration tests after approval. P10 decides typed server error handling and idempotency contract with backend. |
+| F27 | BLOCKED | `lib/app.dart` gates most content behind login; no owner public-content decision. | P1/P2/P10 determine whether blog/catalog/exercise/legal pages are accessible signed out, then test full reviewer journey. |
+| F28 | BLOCKED | Genuine client tracking, schedule, exercise, nutrition and community routes exist, but current content, rights and template distinction cannot be established from this source. | Owner supplies template/content/font/media licenses and representative production catalog; review both listings under Apple 4.2/4.3 and Google functionality/spam policy. |
+| F29 | BLOCKED | P8 media now rejects non-HTTPS/credential-bearing URLs; SDK and merged native permissions are P7/P9 work. | P7 inspects resolved SDKs and final manifests; P9 reconciles privacy forms. |
+| F30 | BLOCKED | `lib/core/api.dart:80-110` prevents bearer transmission to insecure, redirected or malformed client destinations. `lib/core/session.dart:38-57` scopes calls to the current account generation. | Backend owner proves Firebase token verification, account ownership for every resource ID, media ACLs, rate limits, sanitization, secure retention/deletion and authorization on old links. HTTPS alone is insufficient. |
+| F34 | FIXED source only / VERIFY device | `lib/widgets/common.dart:176-205` validates media URLs. `lib/core/session.dart:200-215` clears in-memory and cached images on account isolation. | Test sign-out and account switch offline with private avatars/media on both OSs; inspect actual disk cache and recordings for real user data. P10 owns any fixture cleanup. |
+
+Additional P8 source fixes: exercise video URL validation, player timeout and error recovery (`lib/screens/exercises.dart:163-242`); exercise-log numeric bounds (`:284-316`); weight-log finite/range check (`lib/screens/metrics.dart:18-44`); empty/non-finite chart protection (`lib/widgets/charts.dart:26-51,122-197`); serialized favorite updates, visible goal-load errors, empty-plan guard and monotonic workout/rest timing (`lib/screens/workouts.dart`); and notification read state only after server confirmation (`lib/screens/notifications.dart:42-52`). [Apple 2.1](https://developer.apple.com/app-store/review/guidelines/) and [Google broken-functionality policy](https://support.google.com/googleplay/android-developer/answer/9898783) apply. Input bounds are client guards, not medical validation or server authorization.
+
+## Screen and device acceptance matrix
+
+`Source` means an inspectable client path; `Pending` means no runtime or backend proof. For every row, repeat on small Android phone, large Android phone, iPhone and iPad, with EN/ES, increased text size, screen reader, keyboard, network loss/recovery and account switch where relevant. Check status/nav insets, contrast, 44–48 px targets, scrolling and back behavior.
+
+| Screen | Source | Pending real acceptance |
+|---|---|---|
+| Diet list/detail | Fallback disclaimer, empty/error/retry and meal toggle rollback | Real nutrition content, food media rights, absent/malformed nutrition, teen guidance, server completion persistence |
+| Exercise list/detail/video/log | URL guard, player failure/timeout, numeric log bounds | Licensed media, unsupported codecs, external playback, pause/resume, actual reps/calories and server persistence |
+| Workouts/list/run/favorites | Goal failure shown; favorite double-tap serialized; run has timer and completion request | Empty/malformed plan, rest/cancel/background timer, duplicate completion after timeout, assigned plan ownership, history/favorite persistence |
+| Schedule/calendar/form | Month/date UI, CRUD requests, empty/error/retry | Coach versus user permissions, DST and device time-zone changes, server scheduler, completed state, reminders and denied push permission |
+| Metrics/charts | Weight bounds; charts handle empty/non-finite points | Accurate unit/source labels and target semantics, zero/extreme values, teen ranges, stale dates, live weight/water/step data |
+| Daily reminders/form | CRUD and selected local time/day controls | Server push delivery while app closed, notification denial, DST/time-zone behavior, logout cancellation and privacy-safe message text |
+| Blogs/list/detail | Empty/error/retry and text content route | Production EN/ES copy, live links/media, copyright, no placeholders or unsafe health claims, signed-out access decision |
+| Search | Response arrays checked before rendering | Real ranking/content, no results, rapidly changed query, cross-account and blocked-content filtering |
+| Workout/exercise history | Empty/error/retry and dated records | Accurate completed measurements, server ownership, deleted/revoked account behavior |
+| Notifications | Per-item mark-read waits for success; list has empty/error/retry | Private history, malformed payload, read-all count refresh, offline retry, old-account suppression and push payload audit |
+| Shared home/onboarding/profile/settings/app/root | P10 handoff | Startup failure recovery, age/profile validation, legal/support access, public-page decision, iPad/orientation and accessibility |
+| Community/AI/shop/subscriptions | Other part ownership; P8 inspected entry points only | P3/P4/P6 reports and owner decisions; do not infer enabled feature or store/payment compliance from this review |
+
+## Exact integration requests
+
+1. **P10 `lib/core/models.dart`:** Replace direct `as` casts and `DateTime.parse` on untrusted API fields with typed validation and `ApiException('invalid_response')`; reject missing required IDs, non-finite/negative nutrition and metrics, invalid dates and zero/negative targets. Preserve valid recorded EN/ES fixture shapes. At a minimum cover `Nutrition`, `Metrics`, `MetricDay`, `ScheduleEntry`, `Reminder`, `Notice`, `Exercise`, `Workout`, `Blog` and nested lists. Do not silently convert bad health numbers to zero.
+2. **P10 localization:** Add `contentSafetyDisclaimer` with the EN/ES text currently in `lib/screens/diet.dart:163-166`, plus `contentSafetyInvalidNumber` (EN: “Enter a valid value.” / ES: “Introduce un valor válido.”). Replace the inline fallback and generic input-error message after ARB regeneration. Keep all new copy in both locales.
+3. **P10 startup and access:** In `lib/main.dart` catch Firebase/date initialization errors before `runApp` and show an accessible retry/recovery state. Reconcile iPad orientation with native declarations. In `home.dart`, `onboarding.dart`, `profile.dart`, `settings.dart`, `app.dart` and `shell.dart`, handle large text/avatars/keyboard, approved profile ranges and legal access while signed out. Preserve account and existing entitlements during any public-page routing change.
+4. **P2/P10 account scope:** Keep `_ScopedClient` generation checks and image cache cleanup. Verify no completed old-account request can repopulate list widgets after sign-out/switch, and test account-specific push/history. P10 owns `test/support/` fixture review and cleanup if recorded data contains real personal information.
+5. **Backend owner:** Approve exact error envelope, idempotency on completion/creation, scheduler time-zone contract and ownership on all resource IDs. `schedule` currently sends local date/time without an IANA time zone; specify and return the user's zone, handle DST gaps/repeats and actual push permission state. Provide production content samples, media license proof, nutrition/safety review and authenticated ACL tests. Do not add speculative routes on the client.
+
+## Proposed acceptance tests and fixtures
+
+`test/compliance/p8_hardening_test.dart` covers malformed collection/pagination/error envelopes, safe URL/path handling and invalid time values. Execute it with authorized test tooling. Add sanitized EN/ES fixture variants through P10 for empty diets/workouts/search; malformed nested model fields; zero targets; extreme/non-finite metrics; stale token and cross-account IDs; malformed media URLs; and notification/scheduler failures. Device tests should exercise every matrix row and record screenshots or notes by OS, locale and accessibility setting.
+
+**Verification performed:** inspected plan, P0 report/contracts, target and shared source; checked current official Apple and Google policy pages; manually reviewed P8 edits and added regression tests. `dart format` could not run: Flutter wrapper attempted a write to a protected SDK cache, and direct bundled Dart terminated before executing. No analysis, tests or compilation were run per plan §0.4. Formatting and all runtime assertions remain unverified.
+
+**Actions not performed:** no app build, APK/AAB/IPA/archive, package/dependency install, test execution, live backend mutation, Firebase/console edit, upload, submission, deployment or secret/credential use.

@@ -1,0 +1,5 @@
+<resources>
+    <string name="health_rationale_title">Step access and privacy</string>
+    <string name="health_rationale_body">Revon Fit AI requests read access to your step count from Health Connect. If you choose to connect, the app reads recent steps and sends daily totals to your Revon account to show activity progress. Step access is optional. You can revoke it in Health Connect.</string>
+    <string name="health_privacy_policy">Read privacy policy</string>
+</resources>

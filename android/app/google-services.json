@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "954296541240",
+    "project_id": "revon-fit-f286e",
+    "storage_bucket": "revon-fit-f286e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:954296541240:android:41ff6b7a8a6c1b8473c6cd",
+        "android_client_info": {
+          "package_name": "fit.revon.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "954296541240-ov6tuo4v4dkko93lek5dqjnbgll5lm01.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "fit.revon.app",
+            "certificate_hash": "06457199a1690191aa652184b9bb613731bd2047"
+          }
+        },
+        {
+          "client_id": "954296541240-8qfmc551736c0513q0p5nbepk28p8vq6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAUnFGWorCuVbtt9RQinDPl62wq4jAKy50"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "954296541240-8qfmc551736c0513q0p5nbepk28p8vq6.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "954296541240-sol2m596s5cnlnnfk7g5onjtmqj8f7ae.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "fit.revon.app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

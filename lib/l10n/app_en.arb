@@ -1,0 +1,512 @@
+{
+  "@@locale": "en",
+  "open": "Open",
+  "all": "All",
+  "clear": "Clear",
+  "cancel": "Cancel",
+  "save": "Save",
+  "edit": "Edit",
+  "delete": "Delete",
+  "remove": "Remove",
+  "more": "More options",
+  "optional": "Optional",
+  "required": "Please fill this in.",
+  "continueLabel": "Continue",
+  "finish": "Finish",
+  "skip": "Skip",
+  "leave": "Leave",
+  "send": "Send",
+  "share": "Share",
+  "seeAll": "See all",
+  "search": "Search",
+  "today": "Today",
+  "time": "Time",
+  "tryAgain": "Try again",
+  "noData": "No data yet",
+  "justNow": "Just now",
+  "minutesAgo": "{n} min ago",
+  "@minutesAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{n} h ago",
+  "@hoursAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "errorOffline": "No internet connection. Check your connection and try again.",
+  "errorTimeout": "This is taking too long. Please try again.",
+  "errorBlocked": "The server did not answer as expected. Please try again in a minute.",
+  "errorUnknown": "Something went wrong. Please try again.",
+  "cannotOpenLink": "No app on this phone can open this.",
+  "cannotUndo": "This cannot be undone.",
+  "firebaseMissingTitle": "Firebase is not set up yet",
+  "firebaseMissingText": "Run “flutterfire configure” in the project folder, then start the app again. The steps are in README.md.",
+  "welcomeText": "Workouts, meals and a coach that knows your goal.",
+  "continueWithGoogle": "Continue with Google",
+  "continueWithApple": "Continue with Apple",
+  "continueWithEmail": "Continue with email",
+  "haveAccount": "I already have an account",
+  "createAccount": "Create account",
+  "login": "Log in",
+  "logout": "Log out",
+  "logoutAsk": "Log out of your account?",
+  "fullName": "Full name",
+  "email": "Email",
+  "password": "Password",
+  "confirmPassword": "Confirm password",
+  "passwordHint": "At least 8 characters",
+  "passwordsDiffer": "The passwords are not the same.",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "forgotPassword": "Forgot password?",
+  "enterEmailFirst": "Enter your email first.",
+  "resetSent": "If this email has an account, a link to set a new password is on its way.",
+  "authWrongPassword": "The email or password is not correct.",
+  "authEmailInUse": "This email already has an account. Log in instead.",
+  "authWeakPassword": "This password is too easy to guess. Choose a longer one.",
+  "authBadEmail": "Enter a valid email address.",
+  "authTooMany": "Too many attempts. Wait a few minutes and try again.",
+  "authOtherMethod": "This email signs in another way. Use the method you chose the first time.",
+  "authFailed": "Signing in did not work. Please try again.",
+  "verifyEmailTitle": "Confirm your email",
+  "verifyEmailText": "We sent a link to {email}. Open it, then come back here.",
+  "@verifyEmailText": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "iVerified": "I have confirmed it",
+  "sendAgain": "Send again",
+  "emailSent": "Email sent.",
+  "emailVerified": "Your email is confirmed.",
+  "notVerifiedYet": "Not confirmed yet. Open the link in the email first.",
+  "stepOf": "Step {n} of {total}",
+  "@stepOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "aboutYou": "About you",
+  "yourBody": "Your body",
+  "yourGoal": "What is your goal?",
+  "yourTraining": "Your training",
+  "gender": "Gender",
+  "birthDate": "Date of birth",
+  "chooseDate": "Choose a date",
+  "height": "Height",
+  "weight": "Weight",
+  "age": "Age",
+  "currentWeight": "Current weight",
+  "targetWeight": "Target weight",
+  "fitnessGoal": "Fitness goal",
+  "activityLevel": "Activity level",
+  "workoutExperience": "Workout experience",
+  "workoutDays": "Preferred workout days",
+  "tabHome": "Home",
+  "tabDiet": "Diet",
+  "tabShop": "Shop",
+  "tabCommunity": "Community",
+  "tabSchedule": "Schedule",
+  "tabProfile": "Profile",
+  "goodMorning": "Good morning",
+  "goodAfternoon": "Good afternoon",
+  "goodEvening": "Good evening",
+  "notifications": "Notifications",
+  "noNotifications": "No notifications yet",
+  "markAllRead": "Mark all as read",
+  "unread": "Unread",
+  "dailyProgress": "Daily Tracking Progress",
+  "stepsCount": "Steps Count",
+  "waterIntake": "Water Intake",
+  "ofTarget": "of {target}",
+  "@ofTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "ml": "{amount} ml",
+  "@ml": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "addGlass": "Add a 250 ml glass",
+  "removeGlass": "Remove a 250 ml glass",
+  "connect": "Connect",
+  "fromYourPhone": "From your phone",
+  "noStepsYet": "No steps recorded today",
+  "stepsUnsupported": "This phone does not share steps",
+  "stepsNotAllowed": "Steps stay empty until you allow access to your step data.",
+  "assignedWorkout": "Assigned Workout",
+  "assignedDiet": "Assigned Diet",
+  "noAssignedWorkout": "You have no assigned workout right now.",
+  "noAssignedDiet": "You have no assigned diet right now.",
+  "bodyParts": "Body Parts Exercises",
+  "byEquipment": "Exercises by Equipment",
+  "workouts": "Workouts",
+  "exercises": "Exercises",
+  "diets": "Diets",
+  "searchHint": "Exercises, workouts, diets",
+  "searchStart": "Type at least two letters",
+  "nothingFound": "Nothing found",
+  "searchExercises": "Search exercises",
+  "searchWorkouts": "Search workouts",
+  "searchDiets": "Search diets",
+  "searchProducts": "Search products",
+  "noExercises": "No exercises found",
+  "noWorkouts": "No workouts found",
+  "noDiets": "No diets found",
+  "noProducts": "No products found",
+  "instructions": "Instructions",
+  "watchVideo": "Watch video",
+  "videoFailed": "The video did not load. Try again",
+  "askAboutExercise": "Ask the assistant about this",
+  "logExercise": "Log this exercise",
+  "exerciseSaved": "Saved to your exercise history.",
+  "whatDidYouDo": "What did you do?",
+  "sets": "Sets",
+  "reps": "Reps",
+  "setsReps": "{sets} × {reps}",
+  "@setsReps": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "reps": {
+        "type": "String"
+      }
+    }
+  },
+  "setsCount": "{n, plural, =1{1 set} other{{n} sets}}",
+  "@setsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "repsCount": "{reps} reps",
+  "@repsCount": {
+    "placeholders": {
+      "reps": {
+        "type": "String"
+      }
+    }
+  },
+  "seconds": "{n} s",
+  "@seconds": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "minutes": "{n} min",
+  "@minutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "restFor": "{n} s rest",
+  "@restFor": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kcal": "{amount} kcal",
+  "@kcal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kcalPerDay": "{amount} kcal a day",
+  "@kcalPerDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "daysPerWeek": "{n, plural, =1{1 day a week} other{{n} days a week}}",
+  "@daysPerWeek": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "days": "{n, plural, =1{1 day} other{{n} days}}",
+  "@days": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dayNumber": "Day {n}",
+  "@dayNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "addFavorite": "Add to favorites",
+  "removeFavorite": "Remove from favorites",
+  "startWorkout": "Start workout",
+  "finishWorkout": "Finish workout",
+  "workoutDone": "Well done! Your workout is saved.",
+  "finishEarly": "Finish now?",
+  "finishEarlyText": "You completed {done} of {total} exercises. Only those are saved.",
+  "@finishEarlyText": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "leaveWorkout": "Leave this workout?",
+  "leaveWorkoutText": "What you have done so far will not be saved.",
+  "rest": "Rest",
+  "completed": "Completed",
+  "notCompleted": "Not completed",
+  "markCompleted": "Mark as completed",
+  "featured": "Featured",
+  "meals": "Meals",
+  "noMeals": "This diet has no meals yet.",
+  "markEaten": "Mark meal as completed",
+  "markNotEaten": "Mark meal as not completed",
+  "totalPerDay": "Total per day",
+  "calories": "Calories",
+  "protein": "Protein",
+  "carbs": "Carbs",
+  "fat": "Fat",
+  "mealTotals": "{kcal} kcal · {protein} g protein · {carbs} g carbs · {fat} g fat",
+  "@mealTotals": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "String"
+      },
+      "carbs": {
+        "type": "String"
+      },
+      "fat": {
+        "type": "String"
+      }
+    }
+  },
+  "inStock": "Available",
+  "outOfStock": "Not available",
+  "newPost": "New post",
+  "post": "Post",
+  "postHint": "Share your progress or ask a question",
+  "publish": "Publish",
+  "noPosts": "No posts yet",
+  "noPostsText": "Be the first to share something.",
+  "like": "Like",
+  "unlike": "Remove like",
+  "bookmark": "Save post",
+  "removeBookmark": "Remove from saved posts",
+  "comments": "Comments",
+  "noComments": "No comments yet.",
+  "writeComment": "Write a comment",
+  "deletePost": "Delete this post?",
+  "deleteComment": "Delete this comment?",
+  "report": "Report",
+  "reportWhy": "What is wrong with it?",
+  "block": "Block",
+  "unblock": "Unblock",
+  "blockPerson": "Block {name}",
+  "@blockPerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blockText": "You will no longer see each other’s posts and comments. You can undo this in Settings.",
+  "blockedPeople": "Blocked people",
+  "nobodyBlocked": "You have not blocked anyone",
+  "postBookmarks": "Post Bookmarks",
+  "noBookmarks": "No saved posts yet",
+  "addToCalendar": "Add to schedule",
+  "removeFromCalendar": "Remove this from your schedule?",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "nothingPlanned": "Nothing planned for this day.",
+  "plannedCount": "{n, plural, =0{Nothing planned} =1{1 planned} other{{n} planned}}",
+  "@plannedCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "byCoach": "Planned by your coach",
+  "workoutPlan": "Workout plan",
+  "otherActivity": "Other activity",
+  "activityName": "Activity",
+  "activityHint": "For example: evening walk",
+  "addTime": "Add a time",
+  "reminder": "Reminder",
+  "noReminder": "No reminder",
+  "atStart": "At the start time",
+  "minutesBefore": "{n, plural, =1{1 minute before} other{{n} minutes before}}",
+  "@minutesBefore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "notes": "Notes",
+  "workoutHistory": "Workout History",
+  "exerciseHistory": "Exercise History",
+  "noHistory": "Nothing here yet",
+  "noHistoryText": "What you complete shows up here.",
+  "aiAssistant": "AI fitness assistant",
+  "aiOff": "The assistant is not available right now.",
+  "aiDisclaimer": "The assistant can make mistakes and does not replace a doctor.",
+  "askAnything": "Ask about training or food",
+  "thinking": "Thinking…",
+  "conversations": "Conversations",
+  "newConversation": "New conversation",
+  "noConversations": "No conversations yet",
+  "askExplain": "Explain “{name}” to me",
+  "@askExplain": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "askToday": "What workout should I do today?",
+  "askEat": "What can I eat after training?",
+  "askMuscle": "How do I build muscle?",
+  "askProgress": "How is my progress this week?",
+  "messagesLeft": "{n, plural, =0{No messages left today.} =1{1 message left today.} other{{n} messages left today.}}",
+  "@messagesLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "metrics": "Metrics",
+  "recordWeight": "Record weight",
+  "now": "Now {value}",
+  "@now": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "target": "Target {value}",
+  "@target": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "change": "Change {value}",
+  "@change": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutsCompleted": "Workouts completed",
+  "workoutCount": "{n, plural, =1{1 workout} other{{n} workouts}}",
+  "@workoutCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "planCompletion": "{percent}% of your plan",
+  "@planCompletion": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "steps": "Steps",
+  "stepCount": "{n} steps",
+  "@stepCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "stepsAverage": "Steps, daily average per week",
+  "waterAverage": "Water, daily average per week",
+  "assignedWorkoutDiet": "Assigned Workout and Diet",
+  "favorites": "Favorite Workouts and Nutrition",
+  "noFavorites": "No favorites yet",
+  "noFavoritesText": "Tap the heart on a workout or diet to keep it here.",
+  "dailyReminders": "Daily Reminders",
+  "newReminder": "New reminder",
+  "noReminders": "No reminders yet",
+  "noRemindersText": "Add one for water, meals, workouts or your weight.",
+  "reminderText": "Text of the reminder",
+  "repeatOn": "Repeat on",
+  "everyDay": "Every day",
+  "deleteReminder": "Delete this reminder?",
+  "blogs": "Blogs",
+  "noBlogs": "No articles yet",
+  "settings": "Settings",
+  "language": "Language",
+  "privacyTitle": "Privacy and account",
+  "deleteMyAccount": "Delete my account",
+  "deleteAccountAsk": "Delete your account?",
+  "deleteAccountText": "Request deletion of your account and associated data. If any step fails, sign in again to retry. Some records may be retained where required; deletion is complete only after the service confirms it.",
+  "confirmWithPassword": "Enter your password to confirm",
+  "accountDeleted": "Your profile and sign-in were removed. Complete data deletion still requires service confirmation.",
+  "editProfile": "Edit profile",
+  "changePhoto": "Change photo",
+  "choosePhoto": "Choose from gallery",
+  "takePhoto": "Take a photo",
+  "removePhoto": "Remove photo",
+  "aboutApp": "About App",
+  "aboutDefault": "Revon Fit AI helps you train, eat well and follow your progress.",
+  "terms": "Terms of use",
+  "privacyPolicy": "Privacy policy",
+  "contactSupport": "Contact support",
+  "licenses": "Open source licenses"
+}

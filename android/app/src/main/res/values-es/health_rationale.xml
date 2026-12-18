@@ -1,0 +1,5 @@
+<resources>
+    <string name="health_rationale_title">Acceso a pasos y privacidad</string>
+    <string name="health_rationale_body">Revon Fit AI solicita acceso de lectura a tu recuento de pasos de Health Connect. Si decides conectar, la aplicación lee los pasos recientes y envía los totales diarios a tu cuenta de Revon para mostrar tu progreso de actividad. El acceso a los pasos es opcional. Puedes revocarlo en Health Connect.</string>
+    <string name="health_privacy_policy">Leer la política de privacidad</string>
+</resources>

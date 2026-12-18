@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Take a profile photo.";
+"NSPhotoLibraryUsageDescription" = "Choose a profile photo.";
+"NSHealthShareUsageDescription" = "Read recent step counts and, if you opt in, sync daily totals to your Revon account to show activity progress.";
+"NSHealthUpdateUsageDescription" = "Revon Fit AI only reads your steps and does not write health data.";
